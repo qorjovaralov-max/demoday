@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umidjon O'roqov | Ultra Long Dynamic Portfolio</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #03020c !important;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Chaqnashlar foni */
+        #canvas-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+        }
+
+        /* Navigatsiya */
+        .navbar {
+            background: rgba(3, 2, 12, 0.6) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        .nav-link { color: #ffffff !important; font-weight: 500; transition: 0.3s; }
+        .nav-link:hover { color: #ff007f !important; text-shadow: 0 0 10px #ff007f; }
+
+        /* Bo'limlar orasidagi masofa (Uzun qilish uchun) */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Profil Sferasi */
+        .profile-img {
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff007f;
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.6);
+            transition: all 0.5s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.08) rotate(5deg);
+            border-color: #00d4ff;
+            box-shadow: 0 0 35px #00d4ff;
+        }
+
+        /* Karta va Bloklar */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(8px);
+        }
+        .glass-card:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-color: #00d4ff;
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.2);
+            transform: translateY(-8px);
+        }
+
+        /* Progress-bar */
+        .progress {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            height: 12px;
+            border-radius: 10px;
+        }
+
+        /* Sarlavhalar ostidagi neon chiziq */
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 4px;
+            background: #ff007f;
+            box-shadow: 0 0 10px #ff007f;
+            border-radius: 2px;
+        }
+
+        .cyber-btn {
+            background: transparent;
+            color: #00d4ff !important;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .cyber-btn:hover {
+            background: #00d4ff;
+            color: #000000 !important;
+            box-shadow: 0 0 30px #00d4ff;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-info" href="#">UMIDJON.DEV</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Asosiy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Men Haqimda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Ko'nikmalar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Loyihalar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Xizmatlar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Aloqa</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-vh-100 d-flex align-items-center">
+        <div class="container text-center">
+            <div class="mb-4 animateanimated animatezoomIn">
+                <img src="Screenshot_2026-05-01-14-45-50-33_680d03679600f7af0b4c700c6b270fe7.jpg" alt="Umidjon" class="profile-img">
+            </div>
+            <h1 class="display-2 fw-bold text-white animateanimated animatefadeInDown">Umidjon O'roqov</h1>
+            <p class="lead text-info mb-4 animateanimated animatefadeInUp">Full-Stack Dasturchi & UI/UX Dizayner</p>
+            <a href="#about" class="btn cyber-btn mt-2">Pastga tushish <i class="fas fa-arrow-down ms-2"></i></a>
+        </div>
+    </section>
+
+    <section class="bg-opacity-10 bg-black">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <h2 class="display-4 fw-bold text-info">100%</h2>
+                        <p class="text-muted mb-0">Junior IT Academy Muvaffaqiyat</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <h2 class="display-4 fw-bold text-warning">15+</h2>
+                        <p class="text-muted mb-0">Yaratilgan Saytlar va Skriptlar</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <h2 class="display-4 fw-bold text-danger">B2</h2>
+                        <p class="text-muted mb-0">English Language Level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="text-center section-title text-white">Men Haqimda</h2>
+            <div class="row align-items-center mt-5">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="glass-card">
+                        <h3 class="text-info mb-3">Men kimman?</h3>
+                        <p class="text-secondary lead-text">Salom! Men Umidjon O'roqov. Zamonaviy dasturlash olamiga juda katta qiziqish va maqsadlar bilan kirib kelgan Full-stack dasturchiman.</p>
+                        <p class="text-secondary">Junior IT Academy talabasi sifatida men murakkab loyihalar ustida ishlashni, foydalanuvchilar uchun qulay interfeyslar dizayn qilishni va backend logikalarini yaratishni yaxshi ko'raman.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h3 class="text-warning mb-3">Mening Maqsadlarim</h3>
+                        <p class="text-secondary">Har qanday qiyinchilikka ega bo'lgan topshiriqlarni kreativ kod yechimlari orqali hal qilish. Nafaqat chiroyli vizual ko'rinish, balki juda tez ishlaydigan algoritmlar qurish – mening bosh prinsiplarimdan biridir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="text-center section-title text-white">Texnik Ko'nikmalar</h2>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h5>Python</h5>
+                        <div class="progress mb-4"><div class="progress-bar bg-warning" style="width: 90%">90%</div></div>
+                        <h5>JavaScript</h5>
+                        <div class="progress mb-4"><div class="progress-bar bg-info" style="width: 85%">85%</div></div>
+                        <h5>React JS</h5>
+                        <div class="progress"><div class="progress-bar bg-primary" style="width: 80%">80%</div></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h5>Bootstrap 5</h5>
+                        <div class="progress mb-4"><div class="progress-bar bg-danger" style="width: 95%">95%</div></div>
+                        <h5>Git / GitHub</h5>
+                        <div class="progress mb-4"><div class="progress-bar bg-success" style="width: 85%">85%</div></div>
+                        <h5>Chet Tillari (Ingliz / Rus)</h5>
+                        <div class="progress"><div class="progress-bar bg-secondary" style="width: 80%">80%</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="text-center section-title text-white">Mening Loyihalarim</h2>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="text-warning">Binko Kino</h3>
+                            <i class="fas fa-film fa-2x text-muted"></i>
+                        </div>
+                        <p class="text-secondary">Foydalanuvchilar eng so'nggi filmlarni yuqori sifatda tomosha qilishi uchun yaratilgan onlayn platforma. Front-end qismi React yordamida juda tez ishlaydigan qilib yozilgan.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="text-info">Goumpi</h3>
+                            <i class="fas fa-magic fa-2x text-muted"></i>
+                        </div>
+                        <p class="text-secondary">Inson ismlari va maxsus matnlarni avtomatik tarzda tahlil qilib, ular asosida ajoyib rasmlar va video roliklar generatsiya qilib beradigan media avtomatlashtirish xizmati.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="text-center section-title text-white">IT Xizmatlar</h2>
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <i class="fas fa-laptop-code fa-3x text-info mb-3"></i>
+                        <h4>Front-End Web</h4>
+                        <p class="text-muted small">React va Bootstrap orqali zamonaviy, daxshatli va barcha qurilmalarga mos saytlar qurish.</p>
+                        </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <i class="fab fa-python fa-3x text-warning mb-3"></i>
+                        <h4>Backend & Bot</h4>
+                        <p class="text-muted small">Python dasturlash tili orqali ma'lumotlar bazasi bilan ishlaydigan mukammal tizimlar va Telegram botlar.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card text-center">
+                        <i class="fas fa-paint-brush fa-3x text-danger mb-3"></i>
+                        <h4>UI/UX Dizayn</h4>
+                        <p class="text-muted small">Figma kabi dasturlarda veb-saytlar va mobil ilovalar uchun eng mukammal interfeyslarni chizish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="border-0">
+        <div class="container text-center">
+            <h2 class="section-title text-white">Men Bilan Bog'lanish</h2>
+            <p class="text-secondary mb-5">Savollar, takliflar yoki daxshatli loyihalar ustida hamkorlik qilish uchun quyidagi tugmalar orqali aloqaga chiqing!</p>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="https://t.me/" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2 fs-5"><i class="fab fa-telegram me-2"></i> Telegram</a>
+                <a href="https://github.com" target="_blank" class="btn btn-outline-light rounded-pill px-4 py-2 fs-5"><i class="fab fa-github me-2"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 text-muted border-top border-secondary">
+        <p class="mb-0">&copy; 2026 Umidjon O'roqov. Hamma huquqlar himoyalangan.</p>
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        let shapes = [];
+        let sparks = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Spark {
+            constructor(x, y, color) {
+                this.x = x; this.y = y;
+                this.color = color;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() - 0.5) * 8;
+                this.speedY = (Math.random() - 0.5) * 8;
+                this.alpha = 1;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                this.alpha -= 0.02;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Shape {
+            constructor() {
+                this.radius = Math.random() * 15 + 15;
+                this.x = Math.random() * (canvas.width - this.radius * 2) + this.radius;
+                this.y = Math.random() * (canvas.height - this.radius * 2) + this.radius;
+                this.vx = (Math.random() - 0.5) * 4;
+                this.vy = (Math.random() - 0.5) * 4;
+                this.type = ['circle', 'triangle', 'square'][Math.floor(Math.random() * 3)];
+                this.color = ['#00d4ff', '#ff007f', '#ffc107', '#7000ff'][Math.floor(Math.random() * 4)];
+                this.angle = Math.random() * Math.PI;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.04;
+            }
+
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                this.angle += this.rotationSpeed;
+                if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) { this.vx *= -1; createFlash(this.x, this.y, this.color); }
+                if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) { this.vy *= -1; createFlash(this.x, this.y, this.color); }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 2;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+
+                if (this.type === 'circle') {
+                    ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                } else if (this.type === 'square') {
+                    ctx.rect(-this.radius, -this.radius, this.radius * 2, this.radius * 2);
+                } else if (this.type === 'triangle') {
+                    ctx.moveTo(0, -this.radius);
+                    ctx.lineTo(this.radius, this.radius);
+                    ctx.lineTo(-this.radius, this.radius);
+                    ctx.closePath();
+                }
+
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function createFlash(x, y, color) {
+            for (let i = 0; i < 8; i++) { sparks.push(new Spark(x, y, color)); }
+        }
+
+        for (let i = 0; i < 30; i++) { shapes.push(new Shape()); }
+
+        function checkCollisions() {
+            for (let i = 0; i < shapes.length; i++) {
+                for (let j = i + 1; j < shapes.length; j++) {
+                    let s1 = shapes[i]; let s2 = shapes[j];
+                    let dx = s2.x - s1.x; let dy = s2.y - s1.y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    let minDist = s1.radius + s2.radius;
+
+                    if (dist < minDist) {
+                        let tempX = s1.vx; let tempY = s1.vy;
+                        s1.vx = s2.vx; s1.vy = s2.vy;
+                        s2.vx = tempX; s2.vy = tempY;
+
+                        let midX = (s1.x + s2.x) / 2;
+                        let midY = (s1.y + s2.y) / 2;
+                        createFlash(midX, midY, '#ffffff');
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            checkCollisions();
+            shapes.forEach(shape => { shape.update(); shape.draw(); });
+            sparks.forEach((spark, index) => {
+                spark.update(); spark.draw();
+                if (spark.alpha <= 0) sparks.splice(index, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
